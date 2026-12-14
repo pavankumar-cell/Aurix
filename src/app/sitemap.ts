@@ -9,10 +9,13 @@ const staticRoutes = [
   { path: "/careers", changeFrequency: "monthly" as const, priority: 0.6 },
   { path: "/contact", changeFrequency: "monthly" as const, priority: 0.7 },
   { path: "/download", changeFrequency: "weekly" as const, priority: 0.9 },
+  { path: "/enterprise-demo", changeFrequency: "monthly" as const, priority: 0.7 },
   { path: "/features", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/help", changeFrequency: "monthly" as const, priority: 0.7 },
   { path: "/privacy", changeFrequency: "yearly" as const, priority: 0.3 },
   { path: "/products", changeFrequency: "monthly" as const, priority: 0.8 },
+  { path: "/solutions", changeFrequency: "monthly" as const, priority: 0.8 },
+  { path: "/solutions/workforce-intelligence", changeFrequency: "monthly" as const, priority: 0.8 },
   { path: "/subscription", changeFrequency: "weekly" as const, priority: 0.8 },
   { path: "/version", changeFrequency: "monthly" as const, priority: 0.5 },
 ];

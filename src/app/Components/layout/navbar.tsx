@@ -7,10 +7,15 @@ import { usePathname } from "next/navigation";
 const navigationLinks = [
 	{ href: "/", label: "Home" },
 	{ href: "/about", label: "About Us" },
+	{ href: "/solutions", label: "Solutions" },
 	{ href: "/products", label: "Products" },
 	{ href: "/download", label: "Download" },
 	{ href: "/subscription", label: "Subscription" },
 ];
+const isActiveLink = (pathname: string, href: string) =>
+	href === "/"
+		? pathname === "/"
+		: pathname === href || pathname.startsWith(`${href}/`);
 
 export default function Navbar() {
 	const pathname = usePathname();
@@ -21,9 +26,12 @@ export default function Navbar() {
 		setSlider((currentSlider) => ({ ...currentSlider, ready: false }));
 
 		const linksElement = linksRef.current;
-		const activeLink = linksElement?.querySelector<HTMLAnchorElement>(
-			`a[href="${pathname}"]`,
-		);
+		const activeLink = Array.from(
+			linksElement?.querySelectorAll<HTMLAnchorElement>("a[href]") ?? [],
+		).find((link) => {
+			const href = link.getAttribute("href");
+			return href ? isActiveLink(pathname, href) : false;
+		});
 
 		if (!linksElement || !activeLink) return;
 
@@ -53,7 +61,7 @@ export default function Navbar() {
 						key={link.href}
 						href={link.href}
 						className="text-sm text-white/70 transition-colors hover:text-white"
-						aria-current={pathname === link.href ? "page" : undefined}
+						aria-current={isActiveLink(pathname, link.href) ? "page" : undefined}
 					>
 						{link.label}
 					</Link>

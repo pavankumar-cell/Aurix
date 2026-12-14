@@ -431,3 +431,78 @@ export const StarsIcon = createAssetIcon(`<?xml version="1.0" encoding="utf-8"?>
 export const WindowsIcon = createAssetIcon(`<?xml version="1.0" encoding="utf-8"?>
 <!-- License: MIT. Made by Kenan Gundogan: https://github.com/kenangundogan/fontisto -->
 <svg fill="#1175cd" width="800px" height="800px" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="m9.84 12.663v9.39l-9.84-1.356v-8.034zm0-10.72v9.505h-9.84v-8.145zm14.16 10.72v11.337l-13.082-1.803v-9.534zm0-12.663v11.452h-13.082v-9.649z"/></svg>`);
+
+export function AutomationIcon() {
+	return (
+		<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+			<defs>
+				<linearGradient id="automation-icon" x1="12" y1="8" x2="52" y2="56" gradientUnits="userSpaceOnUse">
+					<stop stopColor="#68a7ff" />
+					<stop offset="1" stopColor="#965cf5" />
+				</linearGradient>
+			</defs>
+			<g fill="none" stroke="url(#automation-icon)" strokeWidth="4">
+				<rect x="24" y="22" width="16" height="16" rx="4" />
+				<path d="M32 22V10M32 50v-12M24 30H12M40 30h12M26 24l-8-8M38 24l8-8M26 36l-8 8M38 36l8 8" />
+				<rect x="7" y="5" width="10" height="10" rx="2" />
+				<rect x="47" y="5" width="10" height="10" rx="2" />
+				<rect x="7" y="49" width="10" height="10" rx="2" />
+				<rect x="47" y="49" width="10" height="10" rx="2" />
+			</g>
+			<circle cx="32" cy="30" r="5" fill="#8e65ff" />
+		</svg>
+	);
+}
+
+export function WorkforceIcon() {
+	return (
+		<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+			<defs>
+				<linearGradient id="workforce-icon" x1="12" y1="10" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+					<stop stopColor="#65aaff" />
+					<stop offset=".65" stopColor="#9a62ff" />
+					<stop offset="1" stopColor="#bd55ff" />
+				</linearGradient>
+			</defs>
+			<g fill="url(#workforce-icon)">
+				<circle cx="32" cy="21" r="9" />
+				<circle cx="15" cy="27" r="7" />
+				<circle cx="49" cy="27" r="7" />
+				<path d="M17 51c0-10 6.7-17 15-17s15 7 15 17H17Z" />
+				<path d="M2 49c0-7.5 5-13 11.5-13 3.2 0 6 1.2 8 3.2A19 19 0 0 0 15 50H2v-1Zm47 1a19 19 0 0 0-6.5-10.8c2-2 4.8-3.2 8-3.2C57 36 62 41.5 62 49v1H49Z" />
+			</g>
+		</svg>
+	);
+}
+
+export type SolutionFeatureIconName =
+	| "automation"
+	| "ai"
+	| "application"
+	| "optimization"
+	| "insights"
+	| "security"
+	| "achievements";
+
+export function FeatureIcon({ type }: { type: SolutionFeatureIconName }) {
+	return (
+		<svg
+			viewBox="0 0 24 24"
+			fill="none"
+			stroke="currentColor"
+			strokeWidth="1.8"
+			strokeLinecap="round"
+			strokeLinejoin="round"
+			aria-hidden="true"
+			focusable="false"
+		>
+			{type === "automation" && <path d="m13.2 2-8 11h5.7L10 22l8.8-12h-5.9L13.2 2Z" fill="currentColor" stroke="none" />}
+			{type === "ai" && <path d="M12 2.5c-3 3.2-4.5 6-4.5 9.5a4.5 4.5 0 0 0 9 0c0-3.5-1.5-6.3-4.5-9.5Zm0 6v7m-2.5-3.5h5" />}
+			{type === "application" && <path d="M4 3h16v18H4zM4 8h16M8 5.5h.01M11 5.5h.01M7 12h3v3H7zm7 0h3v3h-3z" />}
+			{type === "optimization" && <path d="M4 19V14h4v5H4Zm6 0V9h4v10h-4Zm6 0V4h4v15h-4Z" />}
+			{type === "insights" && <path d="M3 19V11h4v8H3Zm7 0V6h4v13h-4Zm7 0V2h4v17h-4Z" fill="currentColor" stroke="none" />}
+			{type === "security" && <path d="M12 2 4 5v6c0 5 3.4 9.2 8 11 4.6-1.8 8-6 8-11V5l-8-3Zm-3.5 10 2.3 2.3 4.8-5" />}
+			{type === "achievements" && <path d="M8 3h8v4a4 4 0 0 1-8 0V3Zm0 2H4v2a4 4 0 0 0 4 4m8-6h4v2a4 4 0 0 1-4 4m-4 2v4m-4 3h8m-6-3h4v3h-4z" />}
+		</svg>
+	);
+}
