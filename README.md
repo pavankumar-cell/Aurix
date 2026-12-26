@@ -87,3 +87,23 @@ Static assets are stored in `public/`, including the SVG assets used throughout 
 - Page-specific components are grouped under `src/app/Components/` by route.
 - Add new pages inside `src/app/` using the Next.js App Router conventions.
 - Run `npm run lint` before opening a pull request.
+
+## Form submissions
+
+The footer subscription form saves email addresses to the MongoDB `subscribers` collection.
+The contact form saves submissions to `Contacted`, and the enterprise demo form saves
+requests to `demo`. Contact and demo submissions are also emailed to the configured owners.
+
+Set the following values in the root `.env.local` file before running the app:
+
+| Variable | Purpose |
+| --- | --- |
+| `MONGODB_URI` | MongoDB connection URI |
+| `MONGODB_DB` | Database name (`aurix_db`) |
+| `RESEND_API_KEY` | Resend API key |
+| `RESEND_FROM` | Sender address verified in Resend |
+| `OWNER_EMAILS` | Comma-separated notification recipients |
+
+Use a rotated API key and MongoDB password. The `.env.local` file is ignored by Git. Resend
+requires a verified sender domain for production delivery; its test sender may only send to
+verified recipients.
