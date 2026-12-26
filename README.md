@@ -107,3 +107,7 @@ Set the following values in the root `.env.local` file before running the app:
 Use a rotated API key and MongoDB password. The `.env.local` file is ignored by Git. Resend
 requires a verified sender domain for production delivery; its test sender may only send to
 verified recipients.
+
+Amplify Hosting uses `amplify.yml` to pass these server-only values into Next.js SSR at build
+time. Keep access to deployment artifacts restricted because they may contain server runtime
+configuration.
