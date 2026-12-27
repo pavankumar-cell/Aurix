@@ -18,7 +18,22 @@ export async function getDatabase() {
 		throw new Error("MONGODB_DB is not configured.");
 	}
 
-	globalThis.mongoClientPromise ??= new MongoClient(uri).connect();
+	if (!globalThis.mongoClientPromise) {
+		const connectionPromise = new MongoClient(uri, {
+			connectTimeoutMS: 8_000,
+			serverSelectionTimeoutMS: 8_000,
+			socketTimeoutMS: 10_000,
+		})
+			.connect()
+			.catch((error: unknown) => {
+				if (globalThis.mongoClientPromise === connectionPromise) {
+					globalThis.mongoClientPromise = undefined;
+				}
+				throw error;
+			});
+		globalThis.mongoClientPromise = connectionPromise;
+	}
+
 	const client = await globalThis.mongoClientPromise;
 
 	return client.db(databaseName);
