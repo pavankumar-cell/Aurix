@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useState } from "react";
 
 const backgroundLines = [
@@ -27,10 +28,10 @@ export default function Hero() {
 				<span>Built to Think, Learn, and Assist.</span>
 			</h1>
 
-			<a className="hero-download" href="/download">
+			<Link href="/download" className="hero-download">
 				{/* <Image src="/windows.png" alt="" width={22} height={22} /> */}
-				<span>Download Aurix now</span>
-			</a>
+				<span>Download Aurix now </span>
+			</Link>
 
 			<div className="features-badges" aria-label="AURIX benefits">
 				<div className="badge"><span>🛡️</span>Secure by Design</div>
