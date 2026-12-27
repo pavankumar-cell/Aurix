@@ -1,5 +1,4 @@
 import Link from "next/link";
-import ContactMessageForm from "../Components/forms/contact-message-form";
 
 
 const contactMethods = [
@@ -84,7 +83,32 @@ export default function ContactPage() {
             <h2>Talk to the AURIX team</h2>
           </div>
 
-          <ContactMessageForm />
+          <form className="support-form">
+            <div className="field-row">
+              <label>
+                <span>Full name</span>
+                <input type="text" name="name" placeholder="Your name" />
+              </label>
+              <label>
+                <span>Email</span>
+                <input type="email" name="email" placeholder="you@example.com" />
+              </label>
+            </div>
+
+            <label>
+              <span>Company</span>
+              <input type="text" name="company" placeholder="Optional" />
+            </label>
+
+            <label>
+              <span>How can we help?</span>
+              <textarea rows={6} name="message" placeholder="Tell us about your project, question, or concern..." />
+            </label>
+
+            <button type="submit" className="primary-button submit-button">
+              Send Message
+            </button>
+          </form>
         </div>
       </section>
     </div>
