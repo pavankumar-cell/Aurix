@@ -22,17 +22,38 @@ export function useFormSubmission(endpoint: string) {
 				headers: { "Content-Type": "application/json" },
 				body: JSON.stringify(data),
 			});
-			const result: unknown = await response.json();
+			const responseText = await response.text();
+			if (!responseText.trim()) {
+				throw new Error(
+					`The server returned an empty response (HTTP ${response.status}). Check the server logs.`,
+				);
+			}
+
+			let result: unknown;
+			try {
+				result = JSON.parse(responseText);
+			} catch {
+				throw new Error(
+					`The server returned a non-JSON response (HTTP ${response.status}). Check the server logs.`,
+				);
+			}
+
 			const message =
 				typeof result === "object" &&
 				result !== null &&
 				"message" in result &&
 				typeof result.message === "string"
 					? result.message
-					: "The request could not be completed.";
+					: undefined;
 
 			if (!response.ok) {
-				throw new Error(message);
+				throw new Error(message ?? `The request failed (HTTP ${response.status}).`);
+			}
+
+			if (!message) {
+				throw new Error(
+					`The server returned an unexpected response (HTTP ${response.status}). Check the server logs.`,
+				);
 			}
 
 			form.reset();
